@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DevMatch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 1. CSS Variables - New Color Scheme */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --accent-dark: #0891b2;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-light: #f1f5f9;
+            --text-dark: #334155;
+            --text-muted: #64748b;
+            --card-bg-light: #ffffff;
+            --card-bg-dark: #1e293b;
+            --error: #ef4444;
+            --success: #10b981;
+            --border-light: #e2e8f0;
+            --border-dark: #334155;
+            
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            
+            --border-radius: 0.75rem;
+            --border-radius-sm: 0.5rem;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark theme */
+        html.dark {
+            --secondary: #f1f5f9;
+            --bg-light: #0f172a;
+            --text-dark: #cbd5e1;
+            --card-bg-light: #1e293b;
+            --border-light: #334155;
+        }
+
+        /* 2. Base Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(at 90% 80%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 10% 20%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 var(--space-lg); 
+            width: 100%;
+        }
+        
+        .btn { 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.875rem 1.5rem; 
+            border-radius: var(--border-radius-sm); 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 1rem;
+            border: none; 
+            cursor: pointer; 
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white; 
+            width: 100%;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--border-light);
+        }
+        
+        .card { 
+            justify-content: center;
+            background: var(--card-bg-light); 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-lg); 
+            padding: var(--space-xl);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .card:hover {
+            border-color: var(--primary-light);
+        }
+        
+        /* 3. Layout Styles */
+        header { 
+            background-color: var(--card-bg-light); 
+            box-shadow: var(--shadow-md); 
+            padding: var(--space-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        html.dark header {
+            background: rgba(30, 41, 59, 0.8);
+        }
+        
+        header .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            text-decoration: none; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        header nav a { 
+            margin: 0 var(--space-md); 
+            text-decoration: none; 
+            color: var(--text-dark); 
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        header nav a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons { 
+            display: flex; 
+            align-items: center; 
+            gap: var(--space-md); 
+        }
+        
+        main { 
+            flex: 1;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: var(--space-xl) 0;
+        }
+        
+        footer { 
+            text-align: center; 
+            padding: 2rem 0; 
+            margin-top: 2rem; 
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* 4. Component Styles */
+        .login-container { 
+            max-width: 440px; 
+            width: 100%;
+            position: relative;
+        }
+        
+        .login-container h1 { 
+            text-align: center; 
+            margin-bottom: var(--space-lg);
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .form-group { 
+            margin-bottom: var(--space-lg); 
+            position: relative;
+        }
+        
+        .form-group label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            background-color: var(--card-bg-light);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            font-size: 0.9rem;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .remember input {
+            width: auto;
+        }
+        
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message { 
+            color: var(--error); 
+            text-align: center; 
+            margin-top: var(--space-md); 
+            display: none;
+            padding: var(--space-md);
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--error);
+        }
+        
+        .form-footer { 
+            text-align: center; 
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .form-footer a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: var(--space-lg) 0;
+            color: var(--text-muted);
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+        }
+        
+        .divider span {
+            padding: 0 var(--space-md);
+            font-size: 0.9rem;
+        }
+        
+        .social-login {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-light);
+            background: var(--card-bg-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+        
+        /* 5. Theme Toggle */
+        .theme-toggle { 
+            background: none; 
+            border: 1px solid var(--border-light); 
+            color: var(--text-dark); 
+            border-radius: 50%; 
+            width: 40px; 
+            height: 40px; 
+            font-size: 1.2rem; 
+            cursor: pointer; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            background: var(--border-light);
+        }
+        
+        /* 6. Responsive Styles */
+        @media (max-width: 768px) { 
+            header .container { 
+                flex-direction: column; 
+                gap: var(--space-md); 
+            }
+            
+            header nav {
+                display: flex;
+                gap: var(--space-md);
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .login-container {
+                padding: 0 var(--space-md);
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: var(--space-lg);
+            }
+            
+            .login-container h1 {
+                font-size: 1.75rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-container {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                DevMatch
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="#features">Features</a>
+                <a href="#developers">Developers</a>
+                <a href="#pricing">Pricing</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="theme-toggle" id="themeToggle">🌗</button>
+                <a href="signup.html" class="btn btn-ghost">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="login-container card">
+                <h1>Welcome Back</h1>
+                <p class="login-subtitle">Sign in to continue your DevMatch journey</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <div class="remember">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    
+                    <p id="error-message" class="error-message">
+                        <i class="fas fa-exclamation-circle"></i> Invalid credentials. Please try again.
+                    </p>
+                </form>
+                
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button class="social-btn">
+                        <i class="fab fa-github"></i>
+                    </button>
+                    <button class="social-btn">
+                        <i class="fab fa-linkedin"></i>
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DevMatch. Code your love story.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('devmatch-theme', isDark ? 'dark' : 'light');
+        });
+        
+        // Apply saved theme
+        if (localStorage.getItem('devmatch-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+        
+        // Password visibility toggle
+        const passwordToggle = document.getElementById('passwordToggle');
+        const passwordInput = document.getElementById('password');
+        
+        passwordToggle.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        });
+        
+        // Form submission
+       const loginForm = document.getElementById('login-form');
+const errorMessage = document.getElementById('error-message');
+
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/dev/api/login/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            window.location.href = "profile.html";  // redirect frontend page
+        } else {
+            errorMessage.innerText = data.message || "Login failed";
+            errorMessage.style.display = "block";
+        }
+    } catch (err) {
+        errorMessage.innerText = "Something went wrong: " + err;
+        errorMessage.style.display = "block";
+    }
+});
+
+        
+        // Add subtle animation to form elements
+        document.querySelectorAll('.form-group').forEach((group, index) => {
+            group.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>

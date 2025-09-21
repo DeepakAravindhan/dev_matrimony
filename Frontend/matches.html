@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Matches - DevMatch</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --bg-dark: #0f172a;
+            --bg-light: #ffffff;
+            --text-dark: #334155;
+            --text-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --border-radius: 0.5rem;
+            --border-radius-lg: 1rem;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: var(--space-md) 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo::before {
+            content: "💻❤️";
+        }
+
+        .nav {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .nav a:hover {
+            opacity: 0.8;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: var(--space-xl) 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: var(--space-xs) var(--space-sm);
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            background: white;
+            color: var(--text-dark);
+            min-width: 120px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Match Stats */
+        .match-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Matches Grid */
+        .matches-section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .match-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .match-photo {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .compatibility-badge {
+            position: absolute;
+            top: var(--space-sm);
+            right: var(--space-sm);
+            background: var(--success);
+            color: white;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .compatibility-badge.high {
+            background: var(--success);
+        }
+
+        .compatibility-badge.medium {
+            background: var(--warning);
+        }
+
+        .compatibility-badge.low {
+            background: #6b7280;
+        }
+
+        .match-info {
+            padding: var(--space-lg);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--space-md);
+        }
+
+        .match-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .match-title {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .match-location {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .match-bio {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: var(--space-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .match-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-lg);
+        }
+
+        .skill-tag {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .skill-tag.framework {
+            background: var(--accent);
+        }
+
+        .match-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .btn {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-xl);
+            color: #6b7280;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .empty-state h3 {
+            color: var(--secondary);
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Online Status */
+        .online-indicator {
+            position: absolute;
+            bottom: var(--space-sm);
+            right: var(--space-sm);
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .online-indicator.offline {
+            background: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: space-between;
+            }
+
+            .match-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+
+            .nav {
+                order: -1;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Match Animation */
+        .match-card.new-match {
+            animation: newMatch 0.6s ease;
+        }
+
+        @keyframes newMatch {
+            0% { 
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Heart Animation */
+        .heart-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #ef4444;
+            opacity: 0;
+            animation: heartBounce 1s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes heartBounce {
+            0% { 
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% { 
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) translateY(-50px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">DevMatch</div>
+                <nav class="nav">
+                    <a href="index.html">🏠 Home</a>
+                    <a href="profile.html">👤 Profile</a>
+                    <a href="about.html">ℹ️ About</a>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="logout()">👤</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Your Matches</h1>
+                <p class="page-subtitle">Discover developers who share your passion for code and life</p>
+            </div>
+
+            <!-- Match Stats -->
+            <div class="match-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMatches">12</div>
+                    <div class="stat-label">Total Matches</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="newMatches">3</div>
+                    <div class="stat-label">New Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="conversations">5</div>
+                    <div class="stat-label">Conversations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="compatibility">89%</div>
+                    <div class="stat-label">Avg Compatibility</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="experienceFilter">Experience:</label>
+                    <select id="experienceFilter" class="filter-select" onchange="applyFilters()">
+                        <option value="">All Levels</option>
+                        <option value="junior">Junior (0-2 years)</option>
+                        <option value="mid">Mid-level (3-5 years)</option>
+                        <option value="senior">Senior (6-10 years)</option>
+                        <option value="lead">Lead/Architect (10+ years)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="locationFilter">Location:</label>
+                    <select id="locationFilter" class="filter-select" onchange="applyFilters()">
+                        <option value="">All Locations</option>
+                        <option value="remote">Remote OK</option>
+                        <option value="local">Local Only</option>
+                        <option value="us">United States</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="techFilter">Tech Stack:</label>
+                    <select id="techFilter" class="filter-select" onchange="applyFilters()">
+                        <option value="">All Technologies</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="react">React</option>
+                        <option value="angular">Angular</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortFilter">Sort by:</label>
+                    <select id="sortFilter" class="filter-select" onchange="applyFilters()">
+                        <option value="compatibility">Compatibility</option>
+                        <option value="recent">Recently Active</option>
+                        <option value="newest">Newest Members</option>
+                        <option value="distance">Distance</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- New Matches -->
+            <div class="matches-section">
+                <h2 class="section-title">💝 New Matches</h2>
+                <div class="matches-grid" id="newMatchesGrid">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+
+            <!-- All Matches -->
+            <div class="matches-section">
+                <h2 class="section-title">🔍 Discover More</h2>
+                <div class="matches-grid" id="allMatchesGrid">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let allMatches = [];
+        let filteredMatches = [];
+
+        // Mock match data
+        const mockMatches = [
+            {
+                id: 1,
+                name: "Emily Chen",
+                age: 27,
+                title: "Full Stack Developer",
+                company: "Google",
+                location: "San Francisco, CA",
+                bio: "Passionate about React and clean code architecture. Love building scalable web applications and contributing to open source projects.",
+                skills: ["JavaScript", "React", "Node.js", "Python", "AWS"],
+                experience: "mid",
+                compatibility: 95,
+                isNew: true,
+                isOnline: true,
+                lastActive: "2 hours ago"
+            },
+            {
+                id: 2,
+                name: "Alex Rodriguez",
+                age: 31,
+                title: "Senior Software Engineer",
+                company: "Microsoft",
+                location: "Seattle, WA",
+                bio: "Backend specialist with expertise in microservices and cloud architecture. Always excited to discuss system design and scalability.",
+                skills: ["Java", "Spring", "Docker", "Kubernetes", "Azure"],
+                experience: "senior",
+                compatibility: 88,
+                isNew: true,
+                isOnline: false,
+                lastActive: "1 day ago"
+            },
+            {
+                id: 3,
+                name: "Priya Patel",
+                age: 25,
+                title: "Frontend Developer",
+                company: "Airbnb",
+                location: "Remote",
+                bio: "UI/UX enthusiast who loves creating beautiful and intuitive user experiences. Angular expert with a passion for accessibility.",
+                skills: ["TypeScript", "Angular", "CSS", "Figma", "Jest"],
+                experience: "junior",
+                compatibility: 92,
+                isNew: false,
+                isOnline: true,
+                lastActive: "30 minutes ago"
+            },
+            {
+                id: 4,
+                name: "David Kim",
+                age: 29,
+                title: "DevOps Engineer",
+                company: "Netflix",
+                location: "Los Angeles, CA",
+                bio: "Infrastructure automation enthusiast. Building robust CI/CD pipelines and ensuring 99.9% uptime. Weekend hackathon regular.",
+                skills: ["Python", "Docker", "Terraform", "AWS", "Jenkins"],
+                experience: "mid",
+                compatibility: 84,
+                isNew: false,
+                isOnline: true,
+                lastActive: "1 hour ago"
+            },
+            {
+                id: 5,
+                name: "Sarah Johnson",
+                age: 33,
+                title: "Tech Lead",
+                company: "Spotify",
+                location: "New York, NY",
+                bio: "Leading a team of 8 developers building music recommendation algorithms. Love mentoring junior developers and code reviews.",
+                skills: ["Python", "Machine Learning", "Scala", "Spark", "TensorFlow"],
+                experience: "lead",
+                compatibility: 78,
+                isNew: false,
+                isOnline: false,
+                lastActive: "3 days ago"
+            },
+            {
+                id: 6,
+                name: "Marcus Thompson",
+                age: 26,
+                title: "Mobile Developer",
+                company: "Uber",
+                location: "Austin, TX",
+                bio: "iOS and Android developer passionate about creating smooth user experiences. Love discussing mobile architecture patterns.",
+                skills: ["Swift", "Kotlin", "React Native", "Flutter", "Firebase"],
+                experience: "mid",
+                compatibility: 86,
+                isNew: true,
+                isOnline: true,
+                lastActive: "15 minutes ago"
+            }
+        ];
+
+        // Initialize the page
+        window.addEventListener('load', function() {
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                alert('Please log in to view matches');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = JSON.parse(userData);
+            allMatches = mockMatches;
+            filteredMatches = [...allMatches];
+            
+            loadMatches();
+            updateStats();
+        });
+
+        function loadMatches() {
+            const newMatches = filteredMatches.filter(match => match.isNew);
+            const otherMatches = filteredMatches.filter(match => !match.isNew);
+
+            displayMatches('newMatchesGrid', newMatches);
+            displayMatches('allMatchesGrid', otherMatches);
+        }
+
+        function displayMatches(containerId, matches) {
+            const container = document.getElementById(containerId);
+            
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💔</div>
+                        <h3>No matches found</h3>
+                        <p>Try adjusting your filters or check back later for new matches!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = matches.map(match => createMatchCard(match)).join('');
+        }
+
+        function createMatchCard(match) {
+            const compatibilityClass = match.compatibility >= 90 ? 'high' : match.compatibility >= 80 ? 'medium' : 'low';
+            const skillTags = match.skills.slice(0, 3).map((skill, index) => 
+                `<span class="skill-tag ${index > 0 ? 'framework' : ''}">${skill}</span>`
+            ).join('');
+
+            return `
+                <div class="match-card ${match.isNew ? 'new-match' : ''}" data-match-id="${match.id}">
+                    <div class="match-photo">
+                        ${getAvatarEmoji(match.name)}
+                        <div class="compatibility-badge ${compatibilityClass}">${match.compatibility}% Match</div>
+                        <div class="online-indicator ${match.isOnline ? '' : 'offline'}"></div>
+                    </div>
+                    <div class="match-info">
+                        <div class="match-header">
+                            <div>
+                                <div class="match-name">${match.name}, ${match.age}</div>
+                                <div class="match-title">${match.title} at ${match.company}</div>
+                            </div>
+                        </div>
+                        <div class="match-location">📍 ${match.location}</div>
+                        <div class="match-bio">${match.bio}</div>
+                        <div class="match-skills">
+                            ${skillTags}
+                            ${match.skills.length > 3 ? `<span class="skill-tag">+${match.skills.length - 3}</span>` : ''}
+                        </div>
+                        <div class="match-actions">
+                            <button class="btn btn-outline" onclick="viewProfile(${match.id})">👤 View</button>
+                            <button class="btn btn-primary" onclick="sendMessage(${match.id})">💬 Message</button>
+                            <button class="btn btn-success" onclick="likeMatch(${match.id})" title="Like">❤️</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAvatarEmoji(name) {
+            const emojis = ['👩‍💻', '👨‍💻', '🧑‍💻', '👩‍🔬', '👨‍🔬'];
+            const index = name.length % emojis.length;
+            return emojis[index];
+        }
+
+        function applyFilters() {
+            const experienceFilter = document.getElementById('experienceFilter').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            const techFilter = document.getElementById('techFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+
+            filteredMatches = allMatches.filter(match => {
+                if (experienceFilter && match.experience !== experienceFilter) return false;
+                if (locationFilter) {
+                    if (locationFilter === 'remote' && !match.location.includes('Remote')) return false;
+                    if (locationFilter === 'local' && match.location.includes('Remote')) return false;
+                    if (locationFilter === 'us' && !match.location.includes('CA') && !match.location.includes('NY') && !match.location.includes('WA') && !match.location.includes('TX')) return false;
+                }
+                if (techFilter && !match.skills.some(skill => skill.toLowerCase().includes(techFilter.toLowerCase()))) return false;
+                return true;
+            });
+
+            // Apply sorting
+            switch (sortFilter) {
+                case 'compatibility':
+                    filteredMatches.sort((a, b) => b.compatibility - a.compatibility);
+                    break;
+                case 'recent':
+                    filteredMatches.sort((a, b) => {
+                        const aTime = getLastActiveTime(a.lastActive);
+                        const bTime = getLastActiveTime(b.lastActive);
+                        return aTime - bTime;
+                    });
+                    break;
+                case 'newest':
+                    filteredMatches.sort((a, b) => b.id - a.id);
+                    break;
+                case 'distance':
+                    // For demo, just randomize
+                    filteredMatches.sort(() => Math.random() - 0.5);
+                    break;
+            }
+
+            loadMatches();
+            updateStats();
+        }
+
+        function getLastActiveTime(lastActive) {
+            if (lastActive.includes('minute')) return parseInt(lastActive) || 0;
+            if (lastActive.includes('hour')) return (parseInt(lastActive) || 0) * 60;
+            if (lastActive.includes('day')) return (parseInt(lastActive) || 0) * 60 * 24;
+            return 9999;
+        }
+
+        function updateStats() {
+            document.getElementById('totalMatches').textContent = filteredMatches.length;
+            document.getElementById('newMatches').textContent = filteredMatches.filter(m => m.isNew).length;
+            document.getElementById('conversations').textContent = Math.floor(filteredMatches.length * 0.4);
+            
+            const avgCompatibility = filteredMatches.reduce((sum, match) => sum + match.compatibility, 0) / filteredMatches.length;
+            document.getElementById('compatibility').textContent = Math.round(avgCompatibility) + '%';
+        }
+
+        function viewProfile(matchId) {
+            const match = allMatches.find(m => m.id === matchId);
+            alert(`Viewing ${match.name}'s profile!\n\n${match.bio}\n\nSkills: ${match.skills.join(', ')}`);
+        }
+
+        function sendMessage(matchId) {
+            const match = allMatches.find(m => m.id === matchId);
+            const message = prompt(`Send a message to ${match.name}:`);
+            if (message) {
+                alert(`Message sent to ${match.name}! 💌\n\n"${message}"\n\nThey'll be notified and can respond soon.`);
+            }
+        }
+
+        function likeMatch(matchId) {
+            const match = allMatches.find(m => m.id === matchId);
+            const card = document.querySelector(`[data-match-id="${matchId}"]`);
+            
+            // Create heart animation
+            const heart = document.createElement('div');
+            heart.className = 'heart-animation';
+            heart.textContent = '❤️';
+            card.style.position = 'relative';
+            card.appendChild(heart);
+
+            // Remove animation after it completes
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 1000);
+
+            // Show success message
+            setTimeout(() => {
+                if (Math.random() > 0.5) {
+                    alert(`It's a match! 🎉\n\n${match.name} liked you back! You can now start chatting.`);
+                } else {
+                    alert(`❤️ You liked ${match.name}!\n\nYou'll be notified if they like you back.`);
+                }
+            }, 500);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('rememberLogin');
+            window.location.href = 'login.html';
+        }
+
+        // Add some interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects for match cards
+            const style = document.createElement('style');
+            style.textContent = `
+                .match-card:hover .match-photo {
+                    transform: scale(1.05);
+                    transition: transform 0.3s ease;
+                }
+                
+                .match-actions .btn:hover {
+                    transform: translateY(-2px);
+                }
+                
+                .compatibility-badge {
+                    animation: pulse 2s infinite;
+                }
+                
+                @keyframes pulse {
+                    0% { opacity: 1; }
+                    50% { opacity: 0.8; }
+                    100% { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Auto-refresh matches every 30 seconds (simulate new matches)
+        setInterval(() => {
+            // Randomly add a "new" status to some matches
+            if (Math.random() > 0.8) {
+                const randomMatch = allMatches[Math.floor(Math.random() * allMatches.length)];
+                if (!randomMatch.isNew) {
+                    randomMatch.isNew = true;
+                    applyFilters(); // Refresh display
+                }
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

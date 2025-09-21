@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevMatch — Find Your Coder Companion</title>
+  <meta name="description" content="DevMatch — developer-centric matrimony and collaboration platform. Match by stack, goals, culture, and work style." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===========================================================
+       DevMatch — Enhanced UI with attractive styling
+       =========================================================== */
+
+    /* 1. CSS Variables - New color scheme */
+    :root{
+      --primary: #6366f1;
+      --primary-600: #4f46e5;
+      --primary-100: #e0e7ff;
+      --accent: #06b6d4;
+      --accent-dark: #0891b2;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --muted: #64748b;
+      --muted-light: #94a3b8;
+      --bg: #f8fafc;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --glass: rgba(255,255,255,0.7);
+      --dark-bg: #0f172a;
+      --dark-card: #1e293b;
+      --dark-text: #cbd5e1;
+      --dark-muted: #94a3b8;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.02);
+      --max-width: 1200px;
+      --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition: all 0.3s ease;
+    }
+
+    /* Dark theme override */
+    html.dark {
+      --bg: #0f172a;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --card: #1e293b;
+      --card-hover: #334155;
+      --glass: rgba(30, 41, 59, 0.7);
+      --muted: #94a3b8;
+      --muted-light: #64748b;
+    }
+
+    /* 2. Base reset + utilities */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: var(--font-sans);
+      background: var(--bg-gradient);
+      color: #0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      transition: var(--transition);
+      padding-bottom:4rem;
+    }
+    html.dark body { color: var(--dark-text); }
+
+    .container { 
+      max-width: var(--max-width); 
+      margin: 0 auto; 
+      padding: 0 var(--space-lg); 
+    }
+
+    a { color: var(--primary); text-decoration: none; transition: var(--transition); }
+    a:hover { color: var(--primary-600); }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.5rem;
+      padding:.75rem 1.5rem;
+      border-radius:var(--radius-sm);
+      border: none;
+      cursor:pointer;
+      font-weight:600;
+      font-size: 0.95rem;
+      box-shadow:var(--shadow-sm);
+      background:var(--card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    .btn:hover:before {
+      left: 100%;
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn-primary{
+      background:linear-gradient(90deg, var(--primary), var(--primary-600));
+      color:white;
+      box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 10px rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+    .btn-accent{
+      background:linear-gradient(90deg, var(--accent), var(--accent-dark));
+      color:white;
+      box-shadow: 0 4px 6px rgba(6, 182, 212, 0.3);
+    }
+    .btn-ghost{
+      background:transparent;
+      border:1px solid var(--primary-100);
+      color: var(--primary);
+    }
+    .btn-ghost:hover {
+      background: var(--primary-100);
+    }
+    .muted{color:var(--muted)}
+    .text-sm{font-size:.9rem}
+    .text-xs{font-size:.8rem}
+    .lead{font-size:1.1rem;color:var(--muted)}
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-md);
+      padding:var(--space-lg);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-100);
+    }
+    html.dark .card:hover {
+      border-color: rgba(79, 70, 229, 0.3);
+    }
+
+    .section {
+      padding: var(--space-xl) 0;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: var(--space-md);
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-xl);
+      color: var(--muted);
+    }
+
+    .grid{display:grid;gap:1.5rem}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .flex{display:flex;gap:1rem;align-items:center}
+    .space-y-2{display:flex;flex-direction:column;gap:.5rem}
+
+    header{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--glass);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(2,6,23,0.04);
+      transition: var(--transition);
+    }
+    html.dark header{
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom:1px solid rgba(255,255,255,0.03)
+    }
+    header .container{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:.8rem 0
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      font-weight:800;
+      font-size:1.4rem;
+      color: var(--primary);
+    }
+    .logo .sub{
+      font-size:.75rem;
+      color:var(--muted);
+      font-weight:500
+    }
+
+    nav{display:flex;align-items:center;gap:.5rem}
+    nav a{
+      padding:.6rem .8rem;
+      border-radius:var(--radius-sm);
+      color:inherit;
+      font-weight:500;
+      transition: var(--transition);
+    }
+    nav a:hover{
+      background:var(--primary-100);
+      color: var(--primary);
+    }
+    nav a.active {
+      background: var(--primary-100);
+      color: var(--primary);
+    }
+
+    .auth-buttons{display:flex;gap:.5rem;align-items:center}
+
+    /* 3. Hero */
+    .hero{
+      padding: 6rem 0 4rem;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:3rem;
+      align-items:center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--primary-100), transparent);
+      opacity: 0.5;
+      z-index: -1;
+    }
+    .hero:after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent, var(--primary-100));
+      opacity: 0.5;
+      z-index: -1;
+    }
+    .hero .content h1{
+      font-size:3rem;
+      line-height:1.1;
+      margin-bottom:1rem;
+      font-weight: 800;
+    }
+    .hero .content p{
+      margin-bottom:1.5rem;
+      color:var(--muted);
+      font-size: 1.1rem;
+    }
+    .hero .panel{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      box-shadow:var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    html.dark .hero .panel{
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-grid{
+      display:flex;
+      gap:1rem;
+      margin-top:2rem;
+      flex-wrap:wrap
+    }
+    .stat{
+      padding:1rem;
+      border-radius:var(--radius);
+      background: var(--glass);
+      min-width:120px;
+      text-align:center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    html.dark .stat{
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    /* 4. Features */
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem
+    }
+    .feature{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      background: var(--card);
+      min-height:200px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--primary-100);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .feature h3{
+      margin-bottom:.75rem;
+      color:var(--primary);
+      font-size: 1.25rem;
+    }
+    .feature p{
+      color:var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* 5. Profiles grid */
+    .profiles-controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      margin-bottom:1.5rem;
+      flex-wrap:wrap
+    }
+    .profiles-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem
+    }
+    .profile-card{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      display:flex;
+      gap:1rem;
+      align-items:flex-start;
+      transition: var(--transition);
+    }
+    .profile-card:hover {
+      transform: translateY(-5px);
+    }
+    .avatar{
+      width:80px;
+      height:80px;
+      border-radius:16px;
+      background:linear-gradient(135deg, var(--primary), var(--accent));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size: 1.5rem;
+      box-shadow:var(--shadow-sm);
+      flex-shrink:0;
+    }
+    .profile-meta{flex:1}
+    .profile-meta h4{
+      margin-bottom:.35rem;
+      font-size: 1.1rem;
+    }
+    .profile-meta .tags{
+      display:flex;
+      gap:.35rem;
+      flex-wrap:wrap;
+      margin-top:.5rem;
+    }
+    .tag{
+      font-size:.75rem;
+      padding:.35rem .65rem;
+      border-radius:999px;
+      background:var(--primary-100);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .match-bar{
+      height:8px;
+      background:rgba(2,6,23,0.06);
+      border-radius:999px;
+      margin-top:.8rem;
+      overflow:hidden
+    }
+    .match-bar > i{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      border-radius:999px;
+    }
+
+    /* 6. Testimonials */
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:1.5rem
+    }
+    .testimonial{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      background:var(--card);
+      position: relative;
+    }
+    .testimonial:before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 4rem;
+      color: var(--primary-100);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* 7. Roadmap & pricing */
+    .roadmap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:2rem
+    }
+    .timeline{
+      padding:0;
+      list-style: none;
+    }
+    .timeline li{
+      margin-bottom:1.5rem;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--primary);
+      position: relative;
+    }
+    .timeline li:before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .pricing-grid{
+      display:flex;
+      gap:1.5rem;
+      align-items:stretch;
+    }
+    .price-card{
+      flex:1;
+      padding:2rem 1.5rem;
+      border-radius:var(--radius);
+      text-align: center;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .price-card:hover {
+      border-color: var(--primary);
+      transform: scale(1.03);
+    }
+    .price-card.featured {
+      background: linear-gradient(135deg, var(--primary-100), transparent);
+      border-color: var(--primary);
+    }
+    .price-card h4{
+      margin-bottom:.5rem;
+      font-size: 1.5rem;
+    }
+    .price-card .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      color: var(--primary);
+    }
+
+    /* 8. Events & meetups */
+    .events-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem
+    }
+    .event{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      display:flex;
+      flex-direction:column;
+      gap:.75rem;
+      background: var(--card);
+      transition: var(--transition);
+    }
+    .event:hover {
+      transform: translateY(-5px);
+    }
+    .event-date {
+      display: inline-block;
+      padding: .5rem .75rem;
+      background: var(--primary-100);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      width: fit-content;
+    }
+
+    /* 9. Blog preview */
+    .blog-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:1.5rem
+    }
+    .blog-card {
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    /* 10. FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+    .faq-item{
+      padding:1.5rem;
+      border-radius:var(--radius);
+      background: var(--card);
+      transition: var(--transition);
+    }
+    .faq-item:hover {
+      transform: translateY(-3px);
+    }
+    .faq-question{
+      font-weight:700;
+      cursor:pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question:after {
+      content: '+';
+      font-size: 1.2rem;
+    }
+    .faq-item.active .faq-question:after {
+      content: '-';
+    }
+    .faq-answer{
+      margin-top:.75rem;
+      color:var(--muted);
+      display:none;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* 11. Partners section */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .partner-logo {
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .partner-logo:hover {
+      filter: grayscale(0);
+      opacity: 1;
+    }
+
+    /* 12. Footer & legal */
+    footer{
+      padding:3rem 0 2rem;
+      border-top:1px solid rgba(2,6,23,0.04);
+      margin-top:3rem;
+      background: var(--card);
+    }
+    html.dark footer{
+      border-top-color:rgba(255,255,255,0.03);
+      background: var(--dark-card);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-heading {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .footer-links a {
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    .legal{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1rem;
+      justify-content:space-between;
+      align-items:center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(2,6,23,0.04);
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* 13. Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 3rem 2rem;
+      border-radius: var(--radius);
+      color: white;
+      text-align: center;
+    }
+    .newsletter h3 {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      font-family: inherit;
+    }
+    .newsletter-form button {
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      border: none;
+      background: var(--dark-bg);
+      color: white;
+      padding: 0 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .newsletter-form button:hover {
+      background: black;
+    }
+
+    /* 14. Responsive */
+    @media (max-width:1000px){ 
+      .hero{grid-template-columns:1fr} 
+      .roadmap{grid-template-columns:1fr} 
+      .pricing-grid { flex-direction: column; }
+    }
+    @media (max-width:768px){ 
+      .grid-3, .grid-4{grid-template-columns:1fr} 
+      .stat{min-width:100px} 
+      header .container{flex-direction:column;gap:.6rem} 
+      .hero .content h1{font-size:2.2rem}
+      .section-title { font-size: 1.8rem; }
+      .profiles-controls { flex-direction: column; align-items: stretch; }
+    }
+    @media (max-width:480px){ 
+      .avatar{width:60px;height:60px; font-size: 1.2rem;} 
+      .hero .content h1{font-size:1.8rem} 
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input, .newsletter-form button { border-radius: var(--radius-sm); width: 100%; }
+    }
+
+    /* Accessibility helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header role="banner" aria-label="Primary">
+    <div class="container">
+      <div class="logo" aria-hidden="false">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--accent));padding:.25rem">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="white" stroke-width="2"/>
+          <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="white" stroke-width="2"/>
+          <path d="M6 20C7.10457 20 8 19.1046 8 18C8 16.8954 7.10457 16 6 16C4.89543 16 4 16.8954 4 18C4 19.1046 4.89543 20 6 20Z" stroke="white" stroke-width="2"/>
+          <path d="M18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C16.8954 16 16 16.8954 16 18C16 19.1046 16.8954 20 18 20Z" stroke="white" stroke-width="2"/>
+        </svg>
+        <div>
+          <div>DevMatch</div>
+          <div class="sub" style="margin-top:-3px">Developers partnership</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Top">
+        <a href="#" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#developers">Developers</a>
+        <a href="#events">Events</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+      </nav>
+
+      <div class="auth-buttons" role="group" aria-label="Auth">
+        <button class="btn btn-ghost" id="themeToggle" title="Toggle theme" aria-pressed="false">🌗</button>
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="content">
+          <h1>Find Your <span style="background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">public static void main</span> — Partner in code, life, and side projects.</h1>
+          <p class="lead">A developer-first platform engineered for alignment: stack, cadence, career goals and remote preferences. Because chemistry + compatibility is a feature.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+            <a href="pages/register.html" class="btn btn-primary"><i class="fas fa-heart"></i> Join Beta — Create Profile</a>
+            <a href="#developers" class="btn"><i class="fas fa-search"></i> Browse Developers</a>
+            <a href="#events" class="btn btn-ghost"><i class="fas fa-calendar"></i> Upcoming Meetups</a>
+          </div>
+
+          <div class="stat-grid" style="margin-top:2rem">
+            <div class="stat card">
+              <div style="font-weight:700;font-size:1.5rem">12,430</div>
+              <div class="text-sm muted">Active developers</div>
+            </div>
+            <div class="stat card">
+              <div style="font-weight:700;font-size:1.5rem">4.8K</div>
+              <div class="text-sm muted">Matches made</div>
+            </div>
+            <div class="stat card">
+              <div style="font-weight:700;font-size:1.5rem">320</div>
+              <div class="text-sm muted">Local events</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right panel: quick signup -->
+      <aside class="container" style="max-width:420px;padding-right:0;margin-top:1rem">
+        <div class="panel card" aria-labelledby="quickSignupTitle">
+          <h3 id="quickSignupTitle">Quick Profile (2 min)</h3>
+          <p class="text-sm muted">Create a minimal profile and start discovering compatible devs nearby.</p>
+          <form id="quickSignup" class="space-y-2" onsubmit="return false" aria-label="Quick signup form">
+            <input name="name" placeholder="Full name" required style="padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08);width:100%" />
+            <input name="location" placeholder="City (e.g., Bengaluru)" style="padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08);width:100%" />
+            <input name="primary" placeholder="Primary language (e.g., JavaScript)" style="padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08);width:100%" />
+            <div style="display:flex;gap:.5rem">
+              <button id="createQuick" class="btn btn-primary">Create</button>
+              <button id="demoPopulate" class="btn btn-ghost">Populate demo</button>
+            </div>
+            <div class="text-xs muted" style="margin-top:.5rem">We store demo data in localStorage only. Replace with your backend for production.</div>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PARTNERS SECTION -->
+    <section class="section">
+      <div class="container">
+        <h3 class="section-subtitle">Trusted by developers at</h3>
+        <div class="partners-grid">
+          <div class="partner-logo">Google</div>
+          <div class="partner-logo">Microsoft</div>
+          <div class="partner-logo">GitHub</div>
+          <div class="partner-logo">Stripe</div>
+          <div class="partner-logo">DigitalOcean</div>
+          <div class="partner-logo">Vercel</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Why DevMatch?</h2>
+        <p class="section-subtitle">We've built the platform we always wanted — developer-first, privacy focused, and designed for meaningful connections.</p>
+        
+        <div class="features-grid">
+          <div class="feature card">
+            <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+            <h3>Smart Matching Algorithm</h3>
+            <p>Context-aware matching that evaluates skill complementarity, career trajectory alignment, and timezone overlap.</p>
+            <ul style="margin-top:.5rem;color:var(--muted)">
+              <li>Skill vector analysis</li>
+              <li>Work-style and timezone matching</li>
+              <li>Company culture alignment scoring</li>
+            </ul>
+          </div>
+
+          <div class="feature card">
+            <div class="feature-icon"><i class="fab fa-markdown"></i></div>
+            <h3>Profile README</h3>
+            <p>Profiles treated like a repository README — highlight your contributions, code samples, and a short 'what I'm building' section.</p>
+            <div style="margin-top:.5rem"><span class="tag">GitHub</span> <span class="tag">StackOverflow</span> <span class="tag">Portfolio</span></div>
+          </div>
+
+          <div class="feature card">
+            <div class="feature-icon"><i class="fas fa-code"></i></div>
+            <h3>Built for Developers</h3>
+            <p>Dark mode, keyboard-first navigation, lightweight UX, and options to show/hide technical details. No fluff — just signal.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Events & Meetups</h3>
+            <p>Find local hack nights, pair-program sessions, and conference table signups. Integrations for RSVP and calendar sync.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="feature-icon"><i class="fas fa-comment-alt"></i></div>
+            <h3>Ice-breakers: Code Review</h3>
+            <p>Share a small snippet and invite a match to review — an async way to start conversations that matters.</p>
+          </div>
+
+          <div class="feature card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Privacy-first</h3>
+            <p>Opt-in sharing for sensitive data, and the ability to control who sees your contact information. Built with developer-grade security in mind.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH ICONS -->
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h3 style="text-align: center; margin-bottom: 1.5rem;">Tech ecosystems we love</h3>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:center">
+            <div class="tag"><i class="fab fa-react"></i> React</div>
+            <div class="tag"><i class="fab fa-python"></i> Python</div>
+            <div class="tag"><i class="fab fa-java"></i> Java</div>
+            <div class="tag"><i class="fab fa-docker"></i> Docker</div>
+            <div class="tag"><i class="fas fa-code"></i> Rust</div>
+            <div class="tag"><i class="fas fa-cloud"></i> Cloud</div>
+            <div class="tag"><i class="fas fa-puzzle-piece"></i> Microservices</div>
+            <div class="tag"><i class="fas fa-server"></i> DevOps</div>
+            <div class="tag"><i class="fab fa-node-js"></i> Node.js</div>
+            <div class="tag"><i class="fab fa-vuejs"></i> Vue</div>
+            <div class="tag"><i class="fab fa-aws"></i> AWS</div>
+            <div class="tag"><i class="fab fa-google"></i> GCP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPERS GRID -->
+    <section id="developers" class="section">
+      <div class="container">
+        <h2 class="section-title">Meet Our Developers</h2>
+        <p class="section-subtitle">Discover talented developers who share your passion for technology and collaboration.</p>
+
+        <div class="profiles-controls">
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+            <label class="text-sm muted">Search</label>
+            <input id="searchInput" placeholder="Search name, language, location" style="padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08);min-width:250px" />
+            <select id="sortBy" style="padding:.6rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08)">
+              <option value="relevance">Relevance</option>
+              <option value="match">Match %</option>
+              <option value="newest">Newest</option>
+            </select>
+            <select id="filterTech" style="padding:.6rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08)">
+              <option value="">All Technologies</option>
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="rust">Rust</option>
+            </select>
+          </div>
+
+          <div class="flex">
+            <div class="muted text-sm">Showing <span id="profileCount">—</span> developers</div>
+            <button id="loadMore" class="btn btn-ghost">Load more</button>
+          </div>
+        </div>
+
+        <div id="profilesGrid" class="profiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section" style="background: var(--card);">
+      <div class="container">
+        <h2 class="section-title">Success stories</h2>
+        <p class="section-subtitle">Real connections that started on DevMatch and grew into something more.</p>
+        
+        <div class="testimonials-grid">
+          <div class="testimonial card">
+            <strong>Alex & Priya</strong>
+            <p class="muted">"Matched over shared backend interests and similar weekend schedules. Married & shipping open-source together."</p>
+            <div class="text-sm muted" style="margin-top: 1rem;">— Fullstack Developers, married 2024</div>
+          </div>
+          <div class="testimonial card">
+            <strong>Sam & Jamie</strong>
+            <p class="muted">"Connected after an event; now co-founders of a product startup. DevMatch found our co-founder match."</p>
+            <div class="text-sm muted" style="margin-top: 1rem;">— Co-founders, TechLaunch</div>
+          </div>
+          <div class="testimonial card">
+            <strong>Lin & Harsha</strong>
+            <p class="muted">"We started with code reviews — eventually we started building a SaaS together. Now we're business and life partners."</p>
+            <div class="text-sm muted" style="margin-top: 1rem;">— SaaS Founders, together 2 years</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP & PRICING -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="roadmap">
+          <div class="card">
+            <h3>Roadmap (next 12 months)</h3>
+            <ul class="timeline">
+              <li><strong>Q3 — Beta</strong>: Profile README, basic matching, events.</li>
+              <li><strong>Q4 — 1.0</strong>: Messaging, GitHub integration, security audit.</li>
+              <li><strong>Q1 — Next year</strong>: Premium tiers, verified profiles, API.</li>
+              <li><strong>Q2 — Scale</strong>: PWA, mobile apps, localized meetups.</li>
+              <li><strong>Q3 — AI Features</strong>: Smart conversation starters, project compatibility scoring.</li>
+              <li><strong>Q4 — Global</strong>: Multi-language support, international events.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pricing</h3>
+            <p class="muted" style="margin-bottom: 1.5rem;">Choose the plan that works for you. No hidden fees.</p>
+            <div class="pricing-grid">
+              <div class="price-card card">
+                <h4>Free</h4>
+                <div class="price">$0</div>
+                <p class="muted">Basic profile, search, events RSVP</p>
+                <ul style="text-align: left; margin: 1.5rem 0; color: var(--muted);">
+                  <li>5 matches per month</li>
+                  <li>Basic search filters</li>
+                  <li>Event listings</li>
+                  <li>Community support</li>
+                </ul>
+                <div style="margin-top:1rem"><button class="btn btn-primary">Get started</button></div>
+              </div>
+              <div class="price-card card featured">
+                <div style="position: absolute; top: -10px; right: 20px; background: var(--accent); color: white; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;">Popular</div>
+                <h4>Pro</h4>
+                <div class="price">$9<span style="font-size: 1rem;">/month</span></div>
+                <p class="muted">Priority matching, extended search filters, event perks</p>
+                <ul style="text-align: left; margin: 1.5rem 0; color: var(--muted);">
+                  <li>Unlimited matches</li>
+                  <li>Advanced filters & preferences</li>
+                  <li>Read receipts & priority messaging</li>
+                  <li>Event hosting tools</li>
+                  <li>Priority support</li>
+                </ul>
+                <div style="margin-top:1rem"><button class="btn btn-primary">Join Pro</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+          <h3>Stay in the Loop</h3>
+          <p>Get updates on new features, events, and developer stories. No spam, just meaningful content.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2 class="section-title">Upcoming events & meetups</h2>
+        <p class="section-subtitle">Join virtual and in-person events to connect with developers in your area.</p>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- BLOG PREVIEW -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2 class="section-title">From the blog</h2>
+        <p class="section-subtitle">Insights on developer relationships, technical collaboration, and platform updates.</p>
+        <div class="blog-grid">
+          <article class="blog-card card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coding collaboration">
+            <div class="blog-content">
+              <h3>How we architected matching for developers</h3>
+              <p class="muted">A short primer on skill vectors, cold-start strategies, and how we measure compatibility.</p>
+              <div style="margin-top:.5rem"><a href="#">Read more →</a></div>
+            </div>
+          </article>
+
+          <article class="blog-card card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Developer meetup">
+            <div class="blog-content">
+              <h3>Organizing a dev-focused meetup</h3>
+              <p class="muted">Checklist for organizers: space, agenda, ice-breakers that are technical and welcoming.</p>
+              <div style="margin-top:.5rem"><a href="#">Read more →</a></div>
+            </div>
+          </article>
+
+          <article class="blog-card card">
+            <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80" alt="Startup team">
+            <div class="blog-content">
+              <h3>From match to startup — case studies</h3>
+              <p class="muted">How matches turned into co-founders and shipping teams.</p>
+              <div style="margin-top:.5rem"><a href="#">Read more →</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about DevMatch. Can't find an answer? Contact us.</p>
+        <div class="faq-grid">
+          <div class="faq-item card">
+            <div class="faq-question">How is match percentage calculated?</div>
+            <div class="faq-answer">We synthesize skill overlap, complementary skills, location/timezone, and stated preferences. You can adjust match sensitivity in settings.</div>
+          </div>
+          <div class="faq-item card">
+            <div class="faq-question">Is my data private?</div>
+            <div class="faq-answer">Yes — we provide granular privacy controls. Profiles are discoverable but contact details are gated until you opt-in.</div>
+          </div>
+          <div class="faq-item card">
+            <div class="faq-question">How do events work?</div>
+            <div class="faq-answer">You can RSVP for events; organizers can download attendee lists (opt-in only).</div>
+          </div>
+          <div class="faq-item card">
+            <div class="faq-question">Can I use DevMatch for finding co-founders?</div>
+            <div class="faq-answer">Absolutely! Many users join specifically to find technical co-founders. We have special filters for this purpose.</div>
+          </div>
+          <div class="faq-item card">
+            <div class="faq-question">What makes DevMatch different from other platforms?</div>
+            <div class="faq-answer">We're built specifically for developers, by developers. Our matching focuses on technical compatibility, work styles, and project interests.</div>
+          </div>
+          <div class="faq-item card">
+            <div class="faq-question">How do I delete my account?</div>
+            <div class="faq-answer">You can delete your account at any time from the settings page. All your data will be permanently removed within 30 days.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title" style="text-align: left; margin-bottom: 1rem;">Contact & Feedback</h2>
+          <p class="muted">We iterate fast — tell us what matters. Bug reports, feature requests, or partnership inquiries welcome.</p>
+          <form id="contactForm" style="margin-top:1.5rem" onsubmit="return false">
+            <div style="display:flex;gap:1rem;flex-wrap:wrap">
+              <input id="contactName" placeholder="Your name" style="flex:1;padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08)" />
+              <input id="contactEmail" placeholder="Your email" style="flex:1;padding:.75rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08)" />
+            </div>
+            <textarea id="contactMessage" placeholder="Tell us what's up" style="width:100%;margin-top:.75rem;padding:.8rem;border-radius:var(--radius-sm);border:1px solid rgba(2,6,23,0.08);min-height:120px"></textarea>
+            <div style="margin-top:.75rem;display:flex;justify-content:space-between;align-items:center">
+              <div class="muted text-xs">We reply within 48 hours (usually faster).</div>
+              <button id="sendContact" class="btn btn-primary">Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL & ACCESSIBILITY -->
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h3>Legal & Accessibility</h3>
+          <p class="muted">DevMatch aims to meet WCAG AA standards. Contact us for accessibility accommodations.</p>
+          <ul style="margin-top: 1rem; color: var(--muted);">
+            <li>Privacy-first configuration for PII</li>
+            <li>Cookie transparency and consent</li>
+            <li>Strong password recommendations and optional 2FA</li>
+            <li>Regular security audits and penetration testing</li>
+            <li>GDPR and CCPA compliant</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 1rem;">DevMatch</div>
+          <p class="muted">Connecting developers through code, collaboration, and companionship.</p>
+          <div class="social-links" style="margin-top: 1rem;">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Product</div>
+          <div class="footer-links">
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Roadmap</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Resources</div>
+          <div class="footer-links">
+            <a href="#">Blog</a>
+            <a href="#">Events</a>
+            <a href="#">Developer Guide</a>
+            <a href="#">API Documentation</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Company</div>
+          <div class="footer-links">
+            <a href="about.html">About us</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+            <a href="#">Press kit</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="legal">
+        <div>&copy; <strong>DevMatch</strong> 2025 — Built by devs for devs.</div>
+        <div style="display:flex;gap:1rem">
+          <a href="#" class="muted text-sm">Privacy</a>
+          <a href="#" class="muted text-sm">Terms</a>
+          <a href="#" class="muted text-sm">Status</a>
+          <a href="#" class="muted text-sm">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INLINE SCRIPT: dynamic data and interactions -->
+  <script>
+    /* =========================================================
+       DevMatch — Demo client-side interactions, localStorage
+       ========================================================= */
+
+    (function(){
+      // --- Utilities ---
+      const $ = sel => document.querySelector(sel);
+      const $$ = sel => Array.from(document.querySelectorAll(sel));
+      const LS_PROFILES = 'devmatch_demo_profiles_v1';
+      const LS_EVENTS = 'devmatch_demo_events_v1';
+
+      // Theme toggle
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        localStorage.setItem('devmatch_theme', isDark ? 'dark':'light');
+      });
+      // Apply saved theme
+      if(localStorage.getItem('devmatch_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeToggle.setAttribute('aria-pressed','true');
+      }
+
+      // Demo dataset generation (deterministic pseudo random)
+      function makeDemoProfiles(count = 80) {
+        const langs = ['JavaScript','Python','TypeScript','Go','Java','Rust','Kotlin','Swift','Ruby','C#','C++'];
+        const cities = ['Bengaluru','San Francisco','New York','London','Berlin','Toronto','Chennai','Pune','Hyderabad','Seattle','Austin'];
+        const companies = ['TechCorp','StartupX','Cloudify','Fintech Labs','OpenSource Co','InfraWorks','AI Factory'];
+
+        const profiles = [];
+        for(let i=1;i<=count;i++){
+          const id = 'dev' + (1000 + i);
+          const name = ['Arun','Sam','Lee','Priya','Asha','Dev','Maya','Noah','Lina','Rahil','Kiran'][i % 11] + ' ' + (['Shah','Patel','Kumar','Smith','Garcia','Nguyen'][i % 6]);
+          const primary = langs[i % langs.length];
+          const extras = shuffle(langs).slice(0, Math.floor(Math.random()*3));
+          const city = cities[i % cities.length];
+          const company = companies[i % companies.length];
+          const score = Math.round(40 + Math.random()*60);
+          profiles.push({
+            userId: id,
+            personalInfo: {name, age: 22 + (i % 12), location: city, education: 'Computer Science'},
+            techProfile: {primaryLanguages: [primary].concat(extras), frameworks: ['React','Django'].slice(0, 1 + (i%2)), experience: (1 + (i%8)) + ' years', currentCompany: company, githubUrl: 'https://github.com/' + name.replace(/\s+/g,'').toLowerCase()},
+            preferences: {ageRange: [20,35], techBackground: 'preferred', location: city},
+            matchScore: score,
+            createdAt: Date.now() - (i * 1000 * 60 * 60 * 24)
+          });
+        }
+        return profiles;
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for(let i=a.length-1;i>0;i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i],a[j]] = [a[j],a[i]];
+        }
+        return a;
+      }
+
+      // Persist demo profiles (if not present)
+      if(!localStorage.getItem(LS_PROFILES)) {
+        const demo = makeDemoProfiles(120); // generous count to create long page
+        localStorage.setItem(LS_PROFILES, JSON.stringify(demo));
+      }
+      let profiles = JSON.parse(localStorage.getItem(LS_PROFILES) || '[]');
+
+      // Render function: developers grid
+      const profilesGrid = document.getElementById('profilesGrid');
+      const profileCountEl = document.getElementById('profileCount');
+      function renderProfiles(list) {
+        profilesGrid.innerHTML = '';
+        profileCountEl.textContent = list.length;
+        list.forEach(p => {
+          const el = document.createElement('div');
+          el.className = 'profile-card card';
+          el.innerHTML = `
+            <div class="avatar" aria-hidden="true">${initials(p.personalInfo.name)}</div>
+            <div class="profile-meta">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                  <h4>${p.personalInfo.name}</h4>
+                  <div class="muted text-sm">${p.personalInfo.age} • ${p.personalInfo.location} • ${p.personalInfo.education}</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-weight:700">${p.matchScore}%</div>
+                  <div class="muted text-xs">match</div>
+                </div>
+              </div>
+              <div class="tags">
+                ${(p.techProfile.primaryLanguages || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div class="match-bar" aria-hidden="true"><i style="width:${p.matchScore}%"></i></div>
+              <div style="margin-top:.6rem;display:flex;gap:.5rem;align-items:center">
+                <button class="btn btn-ghost btn-view" data-id="${p.userId}">View</button>
+                <button class="btn btn-primary btn-like" data-id="${p.userId}">Like</button>
+              </div>
+            </div>
+          `;
+          profilesGrid.appendChild(el);
+        });
+
+        // Attach event listeners
+        $$('.btn-like').forEach(b => {
+          b.addEventListener('click', (ev) => {
+            const id = ev.currentTarget.dataset.id;
+            alert('You liked ' + id + ' — this is a demo action. In prod this would create a match request.');
+          });
+        });
+        $$('.btn-view').forEach(b => {
+          b.addEventListener('click', (ev) => {
+            const id = ev.currentTarget.dataset.id;
+            const profile = profiles.find(p => p.userId === id);
+            openProfileModal(profile);
+          });
+        });
+      }
+
+      // Simple modal (inline)
+      function openProfileModal(p) {
+        if(!p) return;
+        const modal = document.createElement('div');
+        modal.style.position='fixed';
+        modal.style.left=0;modal.style.top=0;modal.style.right=0;modal.style.bottom=0;
+        modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';
+        modal.style.background='rgba(2,6,23,0.5)';modal.style.zIndex=9999;
+        modal.innerHTML = `
+          <div style="width:min(760px,95%);" class="card">
+            <div style="display:flex;gap:1.5rem;">
+              <div style="width:120px;height:120px;border-radius:20px;background:linear-gradient(135deg, var(--primary), var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:2rem">${initials(p.personalInfo.name)}</div>
+              <div style="flex:1;">
+                <h3>${p.personalInfo.name} <span style="font-weight:500;color:var(--muted);font-size:.9rem">• ${p.personalInfo.location}</span></h3>
+                <div style="color:var(--muted)">${p.techProfile.primaryLanguages.join(', ')} • ${p.techProfile.frameworks.join(', ')}</div>
+                <p style="margin-top:.6rem;color:var(--muted)">${p.techProfile.experience} at ${p.techProfile.currentCompany}</p>
+                <div style="margin-top:.6rem"><a href="${p.techProfile.githubUrl}" target="_blank">GitHub</a> • <a href="#">Portfolio</a></div>
+                <div style="margin-top:1.5rem;display:flex;gap:.5rem"><button class="btn btn-primary">Send message</button><button class="btn btn-ghost modal-close">Close</button></div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.querySelector('.modal-close').addEventListener('click', ()=>modal.remove());
+        modal.addEventListener('click', (ev)=>{ if(ev.target === modal) modal.remove(); });
+      }
+
+      function initials(name) {
+        return name.split(' ').map(s => s[0]).slice(0,2).join('').toUpperCase();
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]});
+      }
+
+      // Search & sort handlers
+      const searchInput = document.getElementById('searchInput');
+      const sortBy = document.getElementById('sortBy');
+      const filterTech = document.getElementById('filterTech');
+      const loadMore = document.getElementById('loadMore');
+      let shown = 40; // initial
+      function applyFilters() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const techFilter = filterTech.value;
+        let results = profiles.filter(p => {
+          if(!q && !techFilter) return true;
+          
+          let matches = true;
+          if (q) {
+            const combined = (p.personalInfo.name + ' ' + (p.techProfile.primaryLanguages||[]).join(' ') + ' ' + p.personalInfo.location).toLowerCase();
+            matches = matches && combined.includes(q);
+          }
+          
+          if (techFilter) {
+            matches = matches && p.techProfile.primaryLanguages.some(lang => 
+              lang.toLowerCase().includes(techFilter.toLowerCase())
+            );
+          }
+          
+          return matches;
+        });
+        // sort
+        const sort = sortBy.value;
+        if(sort === 'match') results = results.sort((a,b)=>b.matchScore - a.matchScore);
+        if(sort === 'newest') results = results.sort((a,b)=>b.createdAt - a.createdAt);
+        // slice
+        renderProfiles(results.slice(0, shown));
+      }
+      searchInput.addEventListener('input', debounce(applyFilters, 180));
+      sortBy.addEventListener('change', applyFilters);
+      filterTech.addEventListener('change', applyFilters);
+      loadMore.addEventListener('click', ()=>{ shown += 40; applyFilters(); });
+
+      // Quick signup demo
+      $('#demoPopulate').addEventListener('click', function(){
+        const demo = makeDemoProfiles(8);
+        const cur = JSON.parse(localStorage.getItem(LS_PROFILES) || '[]');
+        localStorage.setItem(LS_PROFILES, JSON.stringify(cur.concat(demo)));
+        profiles = JSON.parse(localStorage.getItem(LS_PROFILES));
+        applyFilters();
+      });
+
+      $('#createQuick').addEventListener('click', function(e){
+        const form = document.getElementById('quickSignup');
+        const name = form.elements['name'].value || 'Guest Dev';
+        const location = form.elements['location'].value || 'Unknown';
+        const primary = form.elements['primary'].value || 'JavaScript';
+        const id = 'dev' + (Date.now() % 100000);
+        const newP = { userId:id, personalInfo:{name,age:26,location,education:'Self-taught'}, techProfile:{primaryLanguages:[primary],frameworks:[],experience:'1 year',currentCompany:'—',githubUrl:''}, preferences:{ageRange:[20,40],techBackground:'preferred',location}, matchScore: Math.round(30 + Math.random()*50), createdAt:Date.now() };
+        profiles.unshift(newP);
+        localStorage.setItem(LS_PROFILES, JSON.stringify(profiles));
+        applyFilters();
+        alert('Quick profile created (demo). Replace with server-side registration for production.');
+      });
+
+      // Events demo
+      if(!localStorage.getItem(LS_EVENTS)) {
+        const sampleEvents = [
+          {id:'ev1',title:'Bengaluru Hack Night',date:'2025-10-05',city:'Bengaluru',rsvp:24,desc:'Bring a laptop and a project idea.'},
+          {id:'ev2',title:'React Pairing Session',date:'2025-10-14',city:'London',rsvp:12,desc:'Pair-programming and speed code reviews.'},
+          {id:'ev3',title:'AI & Ethics Roundtable',date:'2025-11-01',city:'San Francisco',rsvp:48,desc:'Panel and networking.'},
+          {id:'ev4',title:'Remote Work Workshop',date:'2025-10-22',city:'Online',rsvp:56,desc:'Best practices for distributed teams.'},
+          {id:'ev5',title:'Open Source Day',date:'2025-11-15',city:'Berlin',rsvp:32,desc:'Contribute to open source projects together.'},
+          {id:'ev6',title:'Startup Pitch Night',date:'2025-10-30',city:'New York',rsvp:40,desc:'Pitch your ideas and find co-founders.'}
+        ];
+        localStorage.setItem(LS_EVENTS, JSON.stringify(sampleEvents));
+      }
+      const events = JSON.parse(localStorage.getItem(LS_EVENTS) || '[]');
+      const eventsGrid = document.getElementById('eventsGrid');
+      events.forEach(ev => {
+        const e = document.createElement('div');
+        e.className = 'event card';
+        e.innerHTML = `
+          <div class="event-date">${ev.date}</div>
+          <strong>${ev.title}</strong>
+          <div class="muted text-sm"><i class="fas fa-map-marker-alt"></i> ${ev.city}</div>
+          <p class="muted">${ev.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="muted text-xs"><i class="fas fa-users"></i> ${ev.rsvp} RSVPs</div>
+            <div><button class="btn btn-primary btn-rsvp" data-id="${ev.id}">RSVP</button></div>
+          </div>
+        `;
+        eventsGrid.appendChild(e);
+      });
+      $$('.btn-rsvp').forEach(b => b.addEventListener('click', (ev)=> {
+        const id = ev.currentTarget.dataset.id;
+        alert('RSVP confirmed for ' + id + ' (demo).');
+      }));
+
+      // FAQs: toggle
+      $$('.faq-question').forEach(q => q.addEventListener('click', (ev) => {
+        const item = ev.currentTarget.parentElement;
+        item.classList.toggle('active');
+      }));
+
+      // Contact form
+      $('#sendContact').addEventListener('click', () => {
+        const name = $('#contactName').value.trim();
+        const email = $('#contactEmail').value.trim();
+        const msg = $('#contactMessage').value.trim();
+        if(!name || !email || !msg) { alert('Please complete all fields.'); return; }
+        alert('Thanks — message sent (demo). We will respond to ' + email);
+        $('#contactName').value = $('#contactEmail').value = $('#contactMessage').value = '';
+      });
+
+      // Newsletter form
+      const newsletterForm = document.querySelector('.newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = newsletterForm.querySelector('input').value;
+          if (email && email.includes('@')) {
+            alert('Thanks for subscribing with: ' + email);
+            newsletterForm.reset();
+          } else {
+            alert('Please enter a valid email address.');
+          }
+        });
+      }
+
+      // Utility: debounce
+      function debounce(fn, wait) {
+        let t;
+        return function(...args){ clearTimeout(t); t = setTimeout(()=>fn.apply(this,args), wait); };
+      }
+
+      // initial render
+      applyFilters();
+
+      // Expose a helper to open profile modal for debugging
+      window.devmatch = { openProfile: openProfileModal, listCount: () => profiles.length };
+
+      // Accessibility: keyboard shortcut to toggle theme (T)
+      document.addEventListener('keydown', (e) => {
+        if(e.key.toLowerCase() === 't' && (e.ctrlKey || e.metaKey)) {
+          themeToggle.click();
+        }
+      });
+
+      // Helpful console guidance for devs
+      console.log('%cDevMatch — demo prototype loaded', 'color: #6366f1; font-weight:700; font-size: 1.2rem');
+      console.log('Use devmatch.openProfile(profile) from console to inspect a profile modal (dev API).');
+
+    })();
+  </script>
+
+  <!-- END BODY -->
+</body>
+</html>

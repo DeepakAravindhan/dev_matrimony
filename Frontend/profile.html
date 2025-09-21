@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - DevMatch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 1. CSS Variables - New Color Scheme */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --accent-dark: #0891b2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-light: #f1f5f9;
+            --text-dark: #334155;
+            --text-muted: #64748b;
+            --card-bg-light: #ffffff;
+            --card-bg-dark: #1e293b;
+            --border-light: #e2e8f0;
+            --border-dark: #334155;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            --border-radius: 1rem;
+            --border-radius-sm: 0.5rem;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark theme */
+        html.dark {
+            --secondary: #f1f5f9;
+            --bg-light: #0f172a;
+            --text-dark: #cbd5e1;
+            --text-muted: #94a3b8;
+            --card-bg-light: #1e293b;
+            --border-light: #334155;
+        }
+
+        /* 2. Base Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 var(--space-lg); 
+            width: 100%;
+        }
+        
+        .btn { 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 0.75rem 1.25rem; 
+            border-radius: var(--border-radius-sm); 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            border: none; 
+            cursor: pointer; 
+            transition: var(--transition);
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white; 
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border-light);
+        }
+        
+        .card { 
+            background: var(--card-bg-light); 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--shadow-md); 
+            padding: var(--space-lg);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            height: 100%;
+        }
+        
+        .card:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* 3. Layout Styles */
+        header { 
+            background-color: var(--card-bg-light); 
+            box-shadow: var(--shadow-md); 
+            padding: var(--space-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        html.dark header {
+            background: rgba(30, 41, 59, 0.9);
+        }
+        
+        header .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            text-decoration: none; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: var(--space-md); 
+        }
+        
+        nav a { 
+            text-decoration: none; 
+            color: var(--text-dark); 
+            font-weight: 500;
+            transition: var(--transition);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--border-radius-sm);
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+        }
+        
+        main { 
+            flex: 1;
+            padding: var(--space-xl) 0;
+        }
+        
+        .profile-layout { 
+            display: grid; 
+            grid-template-columns: 1fr 2fr; 
+            gap: var(--space-xl);
+            margin-top: var(--space-lg);
+        }
+        
+        .profile-sidebar { 
+            display: flex; 
+            flex-direction: column; 
+            gap: var(--space-lg); 
+        }
+        
+        .profile-main { 
+            display: flex; 
+            flex-direction: column; 
+            gap: var(--space-lg); 
+        }
+        
+        footer { 
+            text-align: center; 
+            padding: var(--space-xl) 0; 
+            margin-top: var(--space-2xl); 
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* 4. Component Styles */
+        /* Profile Header Card */
+        .profile-header { 
+            text-align: center; 
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 0;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        
+        .profile-header .avatar { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            border: 4px solid var(--card-bg-light); 
+            margin: 40px auto var(--space-md); 
+            object-fit: cover; 
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .profile-header h1 { 
+            margin: 0; 
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-header .tagline { 
+            font-style: italic; 
+            color: var(--text-muted); 
+            margin-top: var(--space-xs);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-header .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            margin-top: var(--space-sm);
+            color: var(--text-muted);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: var(--space-sm);
+            background: var(--bg-light);
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        /* Info List */
+        .info-list { 
+            list-style: none;
+            margin-top: var(--space-md);
+        }
+        
+        .info-list li { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: var(--space-md);
+            padding: var(--space-xs) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-list li i {
+            width: 24px;
+            color: var(--primary);
+        }
+        
+        .info-list li span { 
+            margin-left: var(--space-sm); 
+        }
+        
+        /* Tech Stack */
+        .tech-stack-list { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: var(--space-xs);
+            margin-top: var(--space-md);
+            list-style: none;
+        }
+        
+        .tech-stack-list li { 
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white; 
+            padding: 0.4rem 0.8rem; 
+            border-radius: 999px; 
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .tech-stack-list li i {
+            font-size: 0.9rem;
+        }
+        
+        /* GitHub Contributions */
+        .github-section {
+            margin-top: var(--space-md);
+        }
+        
+        .github-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .github-stat {
+            background: var(--bg-light);
+            padding: var(--space-md);
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+        }
+        
+        .github-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .github-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Activity Grid */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .activity-item {
+            padding: var(--space-md);
+            background: var(--bg-light);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .activity-content h4 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .activity-content p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Timeline */
+        .timeline { 
+            position: relative; 
+            padding: var(--space-md) 0;
+            margin-top: var(--space-md);
+        }
+        
+        .timeline::before { 
+            content: ''; 
+            position: absolute; 
+            left: 15px; 
+            top: 0; 
+            bottom: 0; 
+            width: 3px; 
+            background: var(--primary-light);
+            border-radius: 3px;
+        }
+        
+        .timeline-item { 
+            position: relative; 
+            padding-left: 40px; 
+            margin-bottom: var(--space-xl);
+        }
+        
+        .timeline-dot { 
+            position: absolute; 
+            left: 0; 
+            top: 5px; 
+            width: 32px; 
+            height: 32px; 
+            background: var(--primary); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 1rem;
+            box-shadow: 0 0 0 4px var(--card-bg-light);
+        }
+        
+        .timeline-date { 
+            font-weight: 600; 
+            color: var(--primary);
+            margin-bottom: 0.25rem; 
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content h4 { 
+            margin: 0; 
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content p { 
+            margin: 0.25rem 0 0; 
+            color: var(--text-muted);
+        }
+        
+        .timeline-content .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-top: var(--space-sm);
+        }
+        
+        .timeline-tag {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.8rem;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+        }
+        
+        .project-card {
+            background: var(--card-bg-light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-image {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .project-content {
+            padding: var(--space-md);
+        }
+        
+        .project-title {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .project-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-md);
+        }
+        
+        .project-tech span {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.8rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: var(--space-md);
+        }
+        
+        .project-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Match Preferences */
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .preference-item {
+            background: var(--bg-light);
+            padding: var(--space-md);
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .preference-title {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .preference-value {
+            font-size: 1rem;
+        }
+        
+        /* Availability */
+        .availability-status {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: var(--space-xs);
+        }
+        
+        .status-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .status-busy {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .status-offline {
+            background: rgba(100, 116, 139, 0.1);
+            color: #64748b;
+        }
+        
+        /* 5. Responsive Styles */
+        @media (max-width: 1024px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            
+            .profile-stats,
+            .github-stats,
+            .activity-grid,
+            .preferences-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .profile-stats,
+            .github-stats,
+            .activity-grid,
+            .preferences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: var(--space-md);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--space-md);
+            }
+            
+            .user-menu {
+                flex-direction: column;
+                gap: var(--space-xs);
+            }
+            
+            .profile-header .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: var(--space-2xl);
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid var(--primary-light);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+            margin-left: var(--space-sm);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                DevMatch
+            </a>
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="#features">Discover</a>
+                <a href="#events">Events</a>
+                <a href="#messages">Messages</a>
+                <a href="profile.html" class="active">Profile</a>
+            </nav>
+            <div class="user-menu">
+                <button class="btn btn-secondary" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <img src="../assets/images/avatars/default.png" alt="User" class="avatar-sm">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="profile-layout" id="profile-container">
+            <div class="loading">Loading profile...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DevMatch. Code your love story.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample user data (replace with actual data from auth.js)
+        const userData = {
+            personalInfo: {
+                name: "Alex Johnson",
+                avatar: "../assets/images/avatars/default.png",
+                tagline: "Full-stack developer passionate about React and Node.js",
+                location: "San Francisco, CA",
+                age: 28,
+                education: "Computer Science, Stanford University",
+                availability: "available"
+            },
+            techProfile: {
+                primaryLanguages: ["JavaScript", "TypeScript", "Python"],
+                frameworks: ["React", "Node.js", "Express", "Django"],
+                databases: ["MongoDB", "PostgreSQL", "Redis"],
+                tools: ["Docker", "AWS", "Git", "Webpack"],
+                currentCompany: "TechInnovate",
+                githubUrl: "https://github.com/alexjohnson",
+                portfolioUrl: "https://alexjohnson.dev",
+                stackoverflowRep: 3245,
+                githubStats: {
+                    repos: 24,
+                    contributions: 1586,
+                    stars: 89,
+                    followers: 42
+                }
+            },
+            preferences: {
+                lookingFor: "Collaboration on open source projects",
+                workStyle: "Remote or hybrid",
+                commitment: "10-15 hours per week",
+                projectTypes: "SaaS, Developer Tools, Open Source"
+            },
+            activity: [
+                {
+                    type: "project",
+                    title: "Released new version of React UI library",
+                    description: "Version 2.0 with dark mode support",
+                    time: "2 days ago"
+                },
+                {
+                    type: "connection",
+                    title: "Connected with Sarah Chen",
+                    description: "Backend developer specializing in Go",
+                    time: "5 days ago"
+                },
+                {
+                    type: "event",
+                    title: "Registered for DevConference 2025",
+                    description: "Virtual conference on web technologies",
+                    time: "1 week ago"
+                }
+            ],
+            projects: [
+                {
+                    name: "DevUI Library",
+                    description: "A responsive component library for React developers",
+                    tech: ["React", "TypeScript", "Styled Components"],
+                    links: {
+                        github: "#",
+                        demo: "#"
+                    }
+                },
+                {
+                    name: "CodeCollab",
+                    description: "Real-time code collaboration tool for remote teams",
+                    tech: ["Node.js", "WebSockets", "React", "MongoDB"],
+                    links: {
+                        github: "#",
+                        demo: "#"
+                    }
+                },
+                {
+                    name: "API Gateway",
+                    description: "Lightweight API gateway with authentication and rate limiting",
+                    tech: ["Go", "Docker", "Redis", "JWT"],
+                    links: {
+                        github: "#",
+                        demo: "#"
+                    }
+                }
+            ]
+        };
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('devmatch-theme', isDark ? 'dark' : 'light');
+            
+            // Update icon
+            const icon = themeToggle.querySelector('i');
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        // Apply saved theme
+        if (localStorage.getItem('devmatch-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            const icon = themeToggle.querySelector('i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        // Render profile after DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('profile-container');
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                const { personalInfo, techProfile, preferences, activity, projects } = userData;
+                const allSkills = [
+                    ...(techProfile.primaryLanguages || []),
+                    ...(techProfile.frameworks || []),
+                    ...(techProfile.databases || []),
+                    ...(techProfile.tools || [])
+                ];
+
+                // Get availability status class
+                let statusClass = 'status-available';
+                let statusIcon = 'fa-circle-check';
+                if (personalInfo.availability === 'busy') {
+                    statusClass = 'status-busy';
+                    statusIcon = 'fa-circle-exclamation';
+                } else if (personalInfo.availability === 'offline') {
+                    statusClass = 'status-offline';
+                    statusIcon = 'fa-circle';
+                }
+
+                const profileHTML = `
+                    <aside class="profile-sidebar">
+                        <div class="card profile-header">
+                            <div class="avatar">${personalInfo.name.split(' ').map(n => n[0]).join('')}</div>
+                            <h1>${personalInfo.name}</h1>
+                            <p class="tagline">${personalInfo.tagline}</p>
+                            <div class="location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${personalInfo.location}</span>
+                            </div>
+                            <div class="availability-status ${statusClass}">
+                                <i class="fas ${statusIcon}"></i>
+                                <span>${personalInfo.availability.charAt(0).toUpperCase() + personalInfo.availability.slice(1)} for collaboration</span>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${techProfile.githubStats.repos}</div>
+                                    <div class="stat-label">Repos</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${techProfile.githubStats.contributions}</div>
+                                    <div class="stat-label">Contributions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${techProfile.stackoverflowRep}</div>
+                                    <div class="stat-label">SO Rep</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-sm);">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-envelope"></i> Message
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-heart"></i> Connect
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-info-circle"></i> Personal Info</h3>
+                            <ul class="info-list">
+                                <li><i class="fas fa-birthday-cake"></i><span>${personalInfo.age} years old</span></li>
+                                <li><i class="fas fa-graduation-cap"></i><span>${personalInfo.education}</span></li>
+                                <li><i class="fas fa-calendar"></i><span>Member since 2022</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-link"></i> Links</h3>
+                            <ul class="info-list">
+                                <li><a href="${techProfile.githubUrl}" target="_blank"><i class="fab fa-github"></i><span>GitHub</span></a></li>
+                                <li><a href="${techProfile.portfolioUrl}" target="_blank"><i class="fas fa-globe"></i><span>Portfolio</span></a></li>
+                                <li><a href="#" target="_blank"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a></li>
+                                <li><a href="#" target="_blank"><i class="fab fa-twitter"></i><span>Twitter</span></a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-heart"></i> Match Preferences</h3>
+                            <div class="preferences-grid">
+                                <div class="preference-item">
+                                    <div class="preference-title">Looking For</div>
+                                    <div class="preference-value">${preferences.lookingFor}</div>
+                                </div>
+                                <div class="preference-item">
+                                    <div class="preference-title">Work Style</div>
+                                    <div class="preference-value">${preferences.workStyle}</div>
+                                </div>
+                                <div class="preference-item">
+                                    <div class="preference-title">Time Commitment</div>
+                                    <div class="preference-value">${preferences.commitment}</div>
+                                </div>
+                                <div class="preference-item">
+                                    <div class="preference-title">Project Types</div>
+                                    <div class="preference-value">${preferences.projectTypes}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    
+                    <section class="profile-main">
+                        <div class="card">
+                            <h3><i class="fas fa-code"></i> Tech Stack</h3>
+                            <ul class="tech-stack-list">
+                                ${allSkills.map(skill => {
+                                    const iconMap = {
+                                        'JavaScript': 'fab fa-js-square',
+                                        'TypeScript': 'fas fa-code',
+                                        'Python': 'fab fa-python',
+                                        'React': 'fab fa-react',
+                                        'Node.js': 'fab fa-node-js',
+                                        'Express': 'fas fa-server',
+                                        'Django': 'fab fa-python',
+                                        'MongoDB': 'fas fa-database',
+                                        'PostgreSQL': 'fas fa-database',
+                                        'Redis': 'fas fa-database',
+                                        'Docker': 'fab fa-docker',
+                                        'AWS': 'fab fa-aws',
+                                        'Git': 'fab fa-git-alt',
+                                        'Webpack': 'fas fa-box'
+                                    };
+                                    
+                                    const iconClass = iconMap[skill] || 'fas fa-cog';
+                                    return `<li><i class="${iconClass}"></i> ${skill}</li>`;
+                                }).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+                                    <div class="timeline-content">
+                                        <p class="timeline-date">2022 - Present</p>
+                                        <h4>Senior Full-Stack Developer @ ${techProfile.currentCompany}</h4>
+                                        <p>Leading development of customer-facing web applications and internal tools.</p>
+                                        <div class="timeline-tags">
+                                            <span class="timeline-tag">React</span>
+                                            <span class="timeline-tag">Node.js</span>
+                                            <span class="timeline-tag">TypeScript</span>
+                                            <span class="timeline-tag">AWS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+                                    <div class="timeline-content">
+                                        <p class="timeline-date">2019 - 2022</p>
+                                        <h4>Software Engineer @ TechStart Inc.</h4>
+                                        <p>Developed and maintained REST APIs and microservices for SaaS platform.</p>
+                                        <div class="timeline-tags">
+                                            <span class="timeline-tag">Python</span>
+                                            <span class="timeline-tag">Django</span>
+                                            <span class="timeline-tag">PostgreSQL</span>
+                                            <span class="timeline-tag">Docker</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
+                                    <div class="timeline-content">
+                                        <p class="timeline-date">2015 - 2019</p>
+                                        <h4>B.S. Computer Science</h4>
+                                        <p>Stanford University, specialization in software engineering and distributed systems.</p>
+                                        <div class="timeline-tags">
+                                            <span class="timeline-tag">Algorithms</span>
+                                            <span class="timeline-tag">Distributed Systems</span>
+                                            <span class="timeline-tag">Machine Learning</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+                            <div class="projects-grid">
+                                ${projects.map(project => `
+                                    <div class="project-card">
+                                        <div class="project-image">
+                                            <i class="fas fa-code-branch"></i>
+                                        </div>
+                                        <div class="project-content">
+                                            <h4 class="project-title">${project.name}</h4>
+                                            <p class="project-description">${project.description}</p>
+                                            <div class="project-tech">
+                                                ${project.tech.map(tech => `<span>${tech}</span>`).join('')}
+                                            </div>
+                                            <div class="project-links">
+                                                <a href="${project.links.github}"><i class="fab fa-github"></i> Code</a>
+                                                <a href="${project.links.demo}"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-chart-line"></i> GitHub Activity</h3>
+                            <div class="github-section">
+                                <div class="github-stats">
+                                    <div class="github-stat">
+                                        <div class="github-stat-value">${techProfile.githubStats.repos}</div>
+                                        <div class="github-stat-label">Public Repositories</div>
+                                    </div>
+                                    <div class="github-stat">
+                                        <div class="github-stat-value">${techProfile.githubStats.contributions}</div>
+                                        <div class="github-stat-label">Contributions (last year)</div>
+                                    </div>
+                                    <div class="github-stat">
+                                        <div class="github-stat-value">${techProfile.githubStats.stars}</div>
+                                        <div class="github-stat-label">Stars Earned</div>
+                                    </div>
+                                    <div class="github-stat">
+                                        <div class="github-stat-value">${techProfile.githubStats.followers}</div>
+                                        <div class="github-stat-label">Followers</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-rss"></i> Recent Activity</h3>
+                            <div class="activity-grid">
+                                ${activity.map(item => {
+                                    const iconMap = {
+                                        'project': 'fa-code-merge',
+                                        'connection': 'fa-user-plus',
+                                        'event': 'fa-calendar-day'
+                                    };
+                                    
+                                    return `
+                                        <div class="activity-item">
+                                            <div class="activity-icon">
+                                                <i class="fas ${iconMap[item.type]}"></i>
+                                            </div>
+                                            <div class="activity-content">
+                                                <h4>${item.title}</h4>
+                                                <p>${item.description} · ${item.time}</p>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </section>
+                `;
+                
+                container.innerHTML = profileHTML;
+            }, 800); // Simulate loading delay
+        });
+    </script>
+</body>
+</html>
